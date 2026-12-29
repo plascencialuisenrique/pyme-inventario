@@ -1,0 +1,17 @@
+# PostgreSQL local para desarrollo. Levantar con: docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pyme-inventario-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pyme
+      POSTGRES_PASSWORD: pyme
+      POSTGRES_DB: pyme_inventario
+    ports:
+      - "5432:5432"
+    volumes:
+      - pyme-db-data:/var/lib/postgresql/data
+
+volumes:
+  pyme-db-data:
